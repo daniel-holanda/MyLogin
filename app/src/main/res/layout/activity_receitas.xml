@@ -20,17 +20,41 @@
             app:title="Receitas Saudáveis"
             app:titleTextColor="#FFFFFF">
 
-            <!-- Botão + no canto direito -->
+            <!-- Botão Home -->
+            <ImageButton
+                android:id="@+id/btnHome"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="start"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Voltar para Home"
+                android:src="@android:drawable/ic_menu_revert"
+                app:tint="#FFFFFF" />
+
+            <!-- Botão + Adicionar -->
             <ImageButton
                 android:id="@+id/btnAddReceita"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_gravity="end"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="56dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Adicionar Receita"
                 android:src="@android:drawable/ic_input_add"
-                android:tint="#FFFFFF" />
+                app:tint="#FFFFFF" />
+
+            <!-- Botão Sair -->
+            <ImageButton
+                android:id="@+id/btnSair"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Sair do App"
+                android:src="@android:drawable/ic_lock_power_off"
+                app:tint="#FFFFFF" />
 
         </androidx.appcompat.widget.Toolbar>
 

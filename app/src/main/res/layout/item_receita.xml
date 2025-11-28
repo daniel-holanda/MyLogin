@@ -13,22 +13,48 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Nome da Receita -->
-        <TextView
-            android:id="@+id/tvNomeReceita"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Nome da Receita"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#2E7D32"
-            android:layout_marginBottom="8dp" />
-
-        <!-- Calorias e Tempo -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvNomeReceita"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nome da Receita"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32" />
+
+            <ImageButton
+                android:id="@+id/btnEditar"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_edit"
+                android:contentDescription="Editar"
+                app:tint="#4CAF50"
+                android:layout_marginEnd="4dp" />
+
+            <ImageButton
+                android:id="@+id/btnDeletar"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_delete"
+                android:contentDescription="Deletar"
+                app:tint="#F44336" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp">
 
             <TextView
@@ -36,7 +62,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="🔥 250 kcal"
+                android:text="250 kcal"
                 android:textSize="14sp"
                 android:textColor="#666666" />
 
@@ -45,14 +71,13 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="⏱️ 30 min"
+                android:text="30 min"
                 android:textSize="14sp"
                 android:textColor="#666666"
                 android:gravity="end" />
 
         </LinearLayout>
 
-        <!-- Ingredientes (preview) -->
         <TextView
             android:id="@+id/tvIngredientes"
             android:layout_width="match_parent"

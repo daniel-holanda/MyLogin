@@ -24,7 +24,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
+        <!-- Tela de Editar Receita  -->
+        <activity
+            android:name=".EditarReceitaActivity"
+            android:exported="false" />
         <activity
             android:name=".WelcomeActivity"
             android:exported="false" />
