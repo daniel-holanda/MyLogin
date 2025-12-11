@@ -1,10 +1,10 @@
 package com.example.mylogin
 
 import android.content.Intent
+import android.widget.FrameLayout
 import android.os.Bundle
 import android.view.View
-import android.widget.ImageButton
-import android.widget.TextView
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -22,7 +22,7 @@ import com.google.firebase.database.ValueEventListener
 class ReceitasActivity : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
-    private lateinit var tvEmpty: TextView
+    private lateinit var emptyStateLayout: LinearLayout
     private val receitasList = mutableListOf<Receita>()
     private lateinit var adapter: ReceitasAdapter
     private lateinit var database: DatabaseReference
@@ -35,34 +35,44 @@ class ReceitasActivity : AppCompatActivity() {
         auth = FirebaseAuth.getInstance()
         database = FirebaseDatabase.getInstance().reference.child("receitas")
 
+        // Inicializar views
         recyclerView = findViewById(R.id.recyclerViewReceitas)
-        tvEmpty = findViewById(R.id.tvEmpty)
-        val btnAdd = findViewById<ImageButton>(R.id.btnAddReceita)
-        val btnHome = findViewById<ImageButton>(R.id.btnHome)
-        val btnSair = findViewById<ImageButton>(R.id.btnSair)
+        emptyStateLayout = findViewById(R.id.emptyStateLayout)
 
+        // Configurar RecyclerView
         adapter = ReceitasAdapter(receitasList)
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
 
+        // Bottom Navigation Buttons
+        val btnHome = findViewById<LinearLayout>(R.id.btnHome)
+        val btnAddReceita = findViewById<FrameLayout>(R.id.btnAddReceita)
+        val btnSettings = findViewById<LinearLayout>(R.id.btnSettings)
+
+        // Botão Home já está ativo (estamos na tela de receitas/home)
+        btnHome.setOnClickListener {
+            // Já estamos aqui, não faz nada ou recarrega
+            carregarReceitas()
+        }
+
         // Botão Adicionar Receita
-        btnAdd.setOnClickListener {
+        btnAddReceita.setOnClickListener {
             startActivity(Intent(this, CadastroReceitaActivity::class.java))
         }
 
-        // Botão Voltar para Home
-        btnHome.setOnClickListener {
-            startActivity(Intent(this, WelcomeActivity::class.java))
-            finish()
-        }
-
-        // Botão Sair
-        btnSair.setOnClickListener {
+        // Botão Configurações/Sair
+        btnSettings.setOnClickListener {
             mostrarDialogSair()
         }
 
         carregarReceitas()
         adicionarReceitasPadrao()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Recarregar receitas quando voltar para esta tela
+        carregarReceitas()
     }
 
     private fun mostrarDialogSair() {
@@ -109,11 +119,12 @@ class ReceitasActivity : AppCompatActivity() {
                     }
                 }
 
+                // Mostrar/ocultar empty state
                 if (receitasList.isEmpty()) {
-                    tvEmpty.visibility = View.VISIBLE
+                    emptyStateLayout.visibility = View.VISIBLE
                     recyclerView.visibility = View.GONE
                 } else {
-                    tvEmpty.visibility = View.GONE
+                    emptyStateLayout.visibility = View.GONE
                     recyclerView.visibility = View.VISIBLE
                 }
 
@@ -121,7 +132,11 @@ class ReceitasActivity : AppCompatActivity() {
             }
 
             override fun onCancelled(error: DatabaseError) {
-                // Handle error
+                Toast.makeText(
+                    this@ReceitasActivity,
+                    "Erro ao carregar receitas: ${error.message}",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         })
     }

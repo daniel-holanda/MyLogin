@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
@@ -20,6 +21,7 @@ class ReceitasAdapter(
         val tvCalorias: TextView = view.findViewById(R.id.tvCalorias)
         val tvTempo: TextView = view.findViewById(R.id.tvTempo)
         val tvIngredientes: TextView = view.findViewById(R.id.tvIngredientes)
+        val ivRecipeImage: ImageView = view.findViewById(R.id.ivRecipeImage)
         val btnEditar: ImageButton = view.findViewById(R.id.btnEditar)
         val btnDeletar: ImageButton = view.findViewById(R.id.btnDeletar)
     }
@@ -34,9 +36,12 @@ class ReceitasAdapter(
         val receita = receitas[position]
 
         holder.tvNome.text = receita.nome
-        holder.tvCalorias.text = "🔥 ${receita.calorias} kcal"
-        holder.tvTempo.text = "⏱️ ${receita.tempoPreparo} min"
+        holder.tvCalorias.text = "${receita.calorias} kcal"
+        holder.tvTempo.text = "${receita.tempoPreparo} min"
         holder.tvIngredientes.text = "Ingredientes: ${receita.ingredientes}"
+
+        // TODO: Se você tiver URLs de imagens, pode usar Glide ou Picasso aqui
+        // Por enquanto, usamos a imagem padrão
 
         holder.btnEditar.setOnClickListener {
             val context = holder.itemView.context
@@ -53,6 +58,16 @@ class ReceitasAdapter(
 
         holder.btnDeletar.setOnClickListener {
             mostrarDialogDeletar(holder, receita, position)
+        }
+
+        // Click no card inteiro para ver detalhes (opcional)
+        holder.itemView.setOnClickListener {
+            // Pode abrir uma tela de detalhes da receita aqui
+            Toast.makeText(
+                holder.itemView.context,
+                "Clicou em: ${receita.nome}",
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
@@ -106,4 +121,3 @@ class ReceitasAdapter(
             }
     }
 }
-
